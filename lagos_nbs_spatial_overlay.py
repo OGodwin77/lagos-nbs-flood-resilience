@@ -1,12 +1,12 @@
 # -lagos-nbs-flood-resilience
-Supplementary spatial analysis scripts for the manuscript: Assessing the Integration of Nature-Based Solutions into Urban Flood Resilience Planning in Lagos Metropolis, Nigeria
+#supplementary spatial analysis scripts for the manuscript: Assessing the Integration of Nature-Based Solutions into Urban Flood Resilience Planning in Lagos Metropolis, Nigeria
 """
 Persistent Core Mangrove Overlay by Local Government Area (LGA), Lagos State
 Manuscript: Assessing the Integration of Nature-Based Solutions into Urban Flood Resilience Planning in Lagos Metropolis, Nigeria
 CRS: WGS 84 (EPSG:4326)
 """
 
-Project Summary: Assessing the Integration of Nature-Based Solutions into Urban Flood Resilience Planning in Lagos Metropolis, Nigeria
+#Project Summary: Assessing the Integration of Nature-Based Solutions into Urban Flood Resilience Planning in Lagos Metropolis, Nigeria
 import json
 import math
 import numpy as np
@@ -18,9 +18,9 @@ LAT_MAX = 6.80
 COS_SCALE_LAT = 6.4  # degrees North
 EARTH_RADIUS_KM = 6371.0088
 
-Overview
+#Overview
 
-This study evaluates how Nature-Based Solutions (NbS) are integrated into formal urban flood resilience planning in Lagos Metropolis, Nigeria. Combining a qualitative institutional analysis of five core state and federal instruments with supporting GIS overlays, the research examines the gap between policy language and enforceable statutory protection.
+#This study evaluates how Nature-Based Solutions (NbS) are integrated into formal urban flood resilience planning in Lagos Metropolis, Nigeria. Combining a qualitative institutional analysis of five core state and federal instruments with supporting GIS overlays, the research examines the gap between policy language and enforceable statutory protection.
 def point_in_polygon(lon, lat, polygon):
     """Even-odd point-in-polygon test for a single ring [(lon, lat), ...]."""
     inside = False
