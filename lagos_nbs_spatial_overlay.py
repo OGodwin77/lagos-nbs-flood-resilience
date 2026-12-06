@@ -1,12 +1,9 @@
-# -lagos-nbs-flood-resilience
-#supplementary spatial analysis scripts for the manuscript: Assessing the Integration of Nature-Based Solutions into Urban Flood Resilience Planning in Lagos Metropolis, Nigeria
 """
 Persistent Core Mangrove Overlay by Local Government Area (LGA), Lagos State
 Manuscript: Assessing the Integration of Nature-Based Solutions into Urban Flood Resilience Planning in Lagos Metropolis, Nigeria
 CRS: WGS 84 (EPSG:4326)
 """
 
-#Project Summary: Assessing the Integration of Nature-Based Solutions into Urban Flood Resilience Planning in Lagos Metropolis, Nigeria
 import json
 import math
 import numpy as np
@@ -18,9 +15,7 @@ LAT_MAX = 6.80
 COS_SCALE_LAT = 6.4  # degrees North
 EARTH_RADIUS_KM = 6371.0088
 
-#Overview
 
-#This study evaluates how Nature-Based Solutions (NbS) are integrated into formal urban flood resilience planning in Lagos Metropolis, Nigeria. Combining a qualitative institutional analysis of five core state and federal instruments with supporting GIS overlays, the research examines the gap between policy language and enforceable statutory protection.
 def point_in_polygon(lon, lat, polygon):
     """Even-odd point-in-polygon test for a single ring [(lon, lat), ...]."""
     inside = False
@@ -36,10 +31,7 @@ def point_in_polygon(lon, lat, polygon):
         j = i
     return inside
 
-Methodology
 
-• Document Analysis: Screened 11 policy, planning, and regulatory documents applicable in Lagos State and coded five core instruments across three dimensions: Policy Recognition, Institutional Alignment, and Implementation Embedding (rated High, Moderate, Low, or Absent).
-• Spatial Overlays (GIS): Overlaid Global Mangrove Watch (v4.1.12, 30 m), CIFOR modelled wetlands (v3b), and ESA WorldCover 2021 (10 m) onto Local Government Area (LGA) boundaries and the 200 m / 500 m Atlantic coastal bands (in WGS 84 / EPSG:4326) to map where protected ecosystems sit relative to urban development and flood exposure.
 def cell_area_km2(dlon_deg, dlat_deg, ref_lat_deg=COS_SCALE_LAT):
     """Compute grid cell area (km^2) scaled by cos(6.4° N) in WGS 84."""
     deg_to_rad = math.pi / 180.0
@@ -47,19 +39,12 @@ def cell_area_km2(dlon_deg, dlat_deg, ref_lat_deg=COS_SCALE_LAT):
     dx_km = EARTH_RADIUS_KM * (dlon_deg * deg_to_rad) * math.cos(ref_lat_deg * deg_to_rad)
     return abs(dx_km * dy_km)
 
-Key Findings
 
-• Policy vs. Legal Mismatch: Enforceable NbS-type protections exist in two legal instruments that do not use NbS terminology—the 2017 Lagos State Environmental Management and Protection Law (High) and the 2011 Federal Coastal and Marine Area Protection Regulations (Moderate). Conversely, the three strategic plans (Climate Action Plan, LCARP, and Development Plan) adopt nature-based or green terminology without enforceable regulatory force or cross-references to those laws.
-• Weak Institutional Alignment: While agencies are assigned individual mandates, no instrument establishes a cross-sectoral coordination mechanism specific to NbS for flood management.
-• Spatial Context:
-	• Roughly 50 km² of persistent core mangrove is mapped across Lagos State, with 72.7% located in the 16 metropolitan LGAs—where state law does not explicitly name mangroves, leaving statutory protection reliant on federal coastal regulations.
-	• By 2021, 49.7% of modelled wetland in the metropolitan LGAs and 25.3% of land within 200 m of the Atlantic shoreline were already built-up.
 def load_lga_polygons(geojson_path):
     """Load OCHA Admin-2 LGA boundaries (WGS 84 / EPSG:4326) filtered to Lagos State."""
     with open(geojson_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-Core Takeaway
     lgas = {}
     for feature in data["features"]:
         props = feature["properties"]
@@ -77,7 +62,6 @@ Core Takeaway
         lgas[lga_name] = rings
     return lgas
 
-Strengthening urban flood resilience in Lagos requires bridging the divide between strategic climate plans and existing statutory laws by establishing explicit cross-references, enforceable land-use controls, and dedicated NbS coordination mechanisms.
 
 def process_gmw_tile(tif_path, lon_west, lat_north, dlon, dlat, lgas, results_km2):
     """Decode non-zero persistent core mangrove cells (1985-2025) and assign to LGAs."""
@@ -125,3 +109,4 @@ if __name__ == "__main__":
     print("LGA,Persistent_Core_Mangrove_km2")
     for lga, area in sorted(mangrove_area_km2.items(), key=lambda x: x[1], reverse=True):
         print(f"{lga},{area:.2f}")
+
